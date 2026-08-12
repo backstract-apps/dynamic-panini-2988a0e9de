@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dynamic-panini-2988a0e9de-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: dynamic-panini-2988a0e9de
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

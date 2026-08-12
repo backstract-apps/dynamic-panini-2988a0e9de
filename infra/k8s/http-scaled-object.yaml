@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: dynamic-panini-2988a0e9de-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-9581f7-coll-06ccb08884c444b2a0ddf07ea2879505/ # e.g. /infallible-naveen-... dynamic-panini-2988a0e9de/
+  scaleTargetRef:
+    name: dynamic-panini-2988a0e9de-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: dynamic-panini-2988a0e9de-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
